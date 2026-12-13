@@ -55,9 +55,6 @@ function Intro() {
             View projects &nbsp; ↓
           </a>
           <a href="#contact">Get in touch ↓</a>
-          <a href="/Muhammad-Rashid-Resume.pdf" download>
-            Download CV ↓
-          </a>
         </div>
       </section>
       <div className="rail">
@@ -173,9 +170,6 @@ function Contact() {
               rel="noopener noreferrer"
             >
               GitHub ↗
-            </a>
-            <a href="/Muhammad-Rashid-Resume.pdf" download>
-              Download CV ↓
             </a>
           </div>
         </div>
