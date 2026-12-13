@@ -1,12 +1,18 @@
-# React + Vite
+# Rashid Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Personal portfolio of Muhammad Rashid, full-stack and Shopify developer. Built with Next.js, React and Three.js, with an interactive 3D robot ("Robo") that reacts to clicks and speaks short voice clips.
 
-Currently, two official plugins are available:
+## Run locally
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+```bash
+npm install
+npm run dev      # http://localhost:3000
+npm test         # robot scene and voice checks
+npm run build    # static export to out/
+```
 
-## Expanding the ESLint configuration
+## Structure
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- `app/` — page, layout, styles, the 3D scene (`scene.js`) and Robo's voice (`RoboVoice.tsx`)
+- `public/robo/` — Robo's voice clips (MP3, 24 kHz mono)
+- `tests/` — Node checks for the scene and the voice logic
