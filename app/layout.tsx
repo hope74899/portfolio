@@ -1,7 +1,7 @@
 import "./globals.css";
 import type { ReactNode } from "react";
 export const metadata = {
-  title: "Muhammad Rashid · Full-stack & Shopify developer",
+  title: "Muhammad Rashid · Software Engineer",
   description:
     "Full-stack web apps, custom Shopify themes and selected projects by Muhammad Rashid in Lahore, Pakistan.",
 };

@@ -45,7 +45,7 @@ function Intro() {
         <h1>
           Rashid<i>.</i>
         </h1>
-        <h3>Full-stack &amp; Shopify developer</h3>
+        <h3>Software Engineer</h3>
         <p>
           I build web apps and custom Shopify themes. My work ranges from
           searchable CRM dashboards to storefronts with Stripe checkout.
