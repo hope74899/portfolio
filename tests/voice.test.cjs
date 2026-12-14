@@ -131,7 +131,7 @@ async function test() {
     assert.equal(v.calls.length, 2);
     await new Promise(setImmediate);
     v.audio.onended();
-    for (const detail of ["wave", "spin", "hold", "spring", "wake"]) {
+    for (const detail of ["wave", "spin", "hold", "drag", "wake"]) {
       v.handlers["robo-reaction"]({ detail });
       assert.equal(v.calls.at(-1), "/robo/" + detail + ".mp3?v=4");
     }

@@ -6,7 +6,7 @@ const lines: Record<string, string> = {
   wave: "Hey there!",
   spin: "Spinning up the server… literally!",
   hold: "Umm… what’s happening?",
-  spring: "Put me back!",
+  drag: "Put me back!",
   rise: "Woo! Fully charged. Let’s go!",
   wake: "Oh! You’re back!",
 };

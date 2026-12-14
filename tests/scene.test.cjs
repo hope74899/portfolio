@@ -100,11 +100,12 @@ for(let k=1;k<=3;k++){
 }
 move(e);tick(610);assert(!spoken.has('pat'))
 box.onpointerdown(e);tick(510);check('hold');box.onpointerup(e);tick(400)
+box.onpointerdown(e);move({...e,pointerType:'touch',clientY:1450});tick(20);assert.notEqual(action,'drag');box.onpointercancel(e);tick(600)
 box.onpointerdown(e);move({...e,clientX:355});tick(600);assert.equal(action,'drag');box.onpointerup(e);check('spring')
 move({...e,clientX:20});tick(40);move(e);assert.equal(action,'');assert(!spoken.has('startle'))
 tick(21000);check('sleep');move(e);check('wake')
 tick(21000);check('sleep');box.onpointerdown(e);box.onpointerup(e);assert.equal(count,0);check('wake')
-for(const name of ["wave","spin","hold","spring","wake","rise"])assert(spoken.has(name) && fs.existsSync("public/robo/"+name+".mp3"))
+for(const name of ["wave","spin","hold","drag","wake","rise"])assert(spoken.has(name) && fs.existsSync("public/robo/"+name+".mp3"))
 tick(600);assert.equal(action,'');assert.equal(bot.position.x,0)
 
 scrollY=1000

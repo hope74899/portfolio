@@ -295,7 +295,9 @@ export function mountScene() {
     if (press && press.id === e.pointerId) {
       const a = e.clientX - press.x,
         b = e.clientY - press.y;
-      if (Math.hypot(a, b) > 7 || action === "drag") {
+      // On touch a mostly vertical swipe is a page scroll, not a drag
+      const scrolling = e.pointerType !== "mouse" && Math.abs(b) > Math.abs(a);
+      if ((Math.hypot(a, b) > 7 && !scrolling) || action === "drag") {
         count = 0;
         X = 0.64 * Math.tanh((a * 8) / w);
         Y = -0.56 * Math.tanh((b * 8) / w);
