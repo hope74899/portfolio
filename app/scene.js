@@ -224,6 +224,8 @@ export function mountScene() {
   const ray = new T.Raycaster();
   const cursor = new T.Vector2();
   function greetOnContact(event) {
+    // Phones only allow sound once the finger lifts, so touch and pen greet on pointerup
+    if (event.pointerType !== "mouse" && event.type !== "pointerup") return;
     if (!bot.visible || orb.visible || !event.isPrimary) return;
     const rect = box.getBoundingClientRect();
     if (!rect.width || !rect.height) return;
@@ -238,15 +240,13 @@ export function mountScene() {
     const enter = new CustomEvent("robo-enter", { cancelable: true });
     if (window.dispatchEvent(enter)) return;
     box.removeEventListener("pointermove", greetOnContact);
-    if (event.type === "pointerdown")
+    if (event.type !== "pointermove") {
       box.removeEventListener("pointerdown", greetOnContact);
+      box.removeEventListener("pointerup", greetOnContact);
+    }
   }
-  box.addEventListener("pointermove", greetOnContact, {
-    signal: events.signal,
-  });
-  box.addEventListener("pointerdown", greetOnContact, {
-    signal: events.signal,
-  });
+  for (const type of ["pointermove", "pointerdown", "pointerup"])
+    box.addEventListener(type, greetOnContact, { signal: events.signal });
   box.onpointerdown = (e) => {
     if (e.button !== 0 || e.isPrimary === false) return;
     box.setPointerCapture(e.pointerId);
@@ -254,6 +254,8 @@ export function mountScene() {
       if (performance.now() - since >= 1750) play("rise", 650);
       return;
     }
+    // A tap that wakes Robo only wakes him, so the wave does not cut off his wake line
+    if (action === "sleep") return wake();
     wake();
     if (!paused && !orb.visible && ["", "wake"].includes(action)) {
       press = { x: e.clientX, y: e.clientY, id: e.pointerId, start: idle };
@@ -411,12 +413,14 @@ export function mountScene() {
         getComputedStyle(document.documentElement).getPropertyValue("--bar"),
       ) || 0;
     vh -= bar;
-    // Finish the mobile switch before the next heading appears
+    // Finish the mobile switch before the next heading appears, but never start it before the user scrolls
     function sectionProgress(section) {
       if (innerWidth <= 760) {
         const headingTop =
           section.firstElementChild.getBoundingClientRect().top;
-        return clamp((innerHeight - headingTop) / (vh * 0.12) + 1);
+        const ramp = Math.min(vh * 0.12, headingTop + scrollY - innerHeight);
+        if (ramp < 1) return clamp(scrollY / (vh * 0.12));
+        return clamp((innerHeight - headingTop) / ramp + 1);
       }
       return clamp(1 - (section.getBoundingClientRect().top - bar) / vh);
     }

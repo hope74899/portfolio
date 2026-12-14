@@ -43,6 +43,7 @@ for (const innerWidth of [320, 390, 760, 1440]) {
     innerHeight = innerWidth === 320 ? 568 : 900,
     requestAnimationFrame = () => {},
     cancelAnimationFrame = () => {};
+  let scrollY = 0;
   const source = fs.readFileSync("app/scene.js", "utf8");
   const spoken = new Set();
   window.dispatchEvent = (e) => {
@@ -60,9 +61,20 @@ function tick(dt){clock+=dt;frame(clock);assert(Number.isFinite(bot.position.x+b
 function check(a){assert.equal(action,a);tick(235);if(a==="wave"){assert(arms[0].arm.rotation.z < -1.5);assert(arms[1].arm.rotation.z < .6)}console.log(a,bot.position.y);tick(2000)}
 const e={button:0,pointerId:1,clientX:300,clientY:1350}
 tick(1)
-greetOnContact({...e,isPrimary:true,clientX:1,clientY:1201})
+if(innerWidth<=760){
+ skills.firstElementChild.getBoundingClientRect=()=>({top:innerHeight+60})
+ tick(20);assert(bot.visible&&!orb.visible)
+ skills.firstElementChild.getBoundingClientRect=()=>({top:1500})
+}
+const mouse={...e,isPrimary:true,pointerType:"mouse",type:"pointermove"},finger={...e,isPrimary:true,pointerType:"touch"}
+greetOnContact({...mouse,clientX:1,clientY:1201})
 assert(!spoken.has("robo-enter"))
-greetOnContact({...e,isPrimary:true})
+greetOnContact({...finger,type:"pointerdown"})
+assert(!spoken.has("robo-enter"))
+greetOnContact({...finger,type:"pointerup"})
+assert(spoken.has("robo-enter"))
+spoken.delete("robo-enter")
+greetOnContact(mouse)
 assert(spoken.has("robo-enter"))
 for(let k=1;k<=3;k++){
  for(let j=0;j<k;j++){box.onpointerdown(e);tick(50);box.onpointerup(e);tick(75)}
@@ -91,9 +103,11 @@ box.onpointerdown(e);tick(510);check('hold');box.onpointerup(e);tick(400)
 box.onpointerdown(e);move({...e,clientX:355});tick(600);assert.equal(action,'drag');box.onpointerup(e);check('spring')
 move({...e,clientX:20});tick(40);move(e);assert.equal(action,'');assert(!spoken.has('startle'))
 tick(21000);check('sleep');move(e);check('wake')
+tick(21000);check('sleep');box.onpointerdown(e);box.onpointerup(e);assert.equal(count,0);check('wake')
 for(const name of ["wave","spin","hold","spring","wake","rise"])assert(spoken.has(name) && fs.existsSync("public/robo/"+name+".mp3"))
 tick(600);assert.equal(action,'');assert.equal(bot.position.x,0)
 
+scrollY=1000
 const offset=innerWidth<=760?98:76
 if(innerWidth<=760){
  for(const top of [innerHeight,innerHeight*.75,innerHeight*.5,offset]){

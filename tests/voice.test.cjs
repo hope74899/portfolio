@@ -126,14 +126,14 @@ async function test() {
     v.mute();
     v.mute();
     enter(v);
-    assert.deepEqual(v.calls, ["/robo/intro.mp3?v=3"]);
+    assert.deepEqual(v.calls, ["/robo/intro.mp3?v=4"]);
     v.intro();
     assert.equal(v.calls.length, 2);
     await new Promise(setImmediate);
     v.audio.onended();
     for (const detail of ["wave", "spin", "hold", "spring", "wake"]) {
       v.handlers["robo-reaction"]({ detail });
-      assert.equal(v.calls.at(-1), "/robo/" + detail + ".mp3?v=3");
+      assert.equal(v.calls.at(-1), "/robo/" + detail + ".mp3?v=4");
     }
     v.cleanup();
     assert.equal(Object.keys(v.handlers).length, 0);
@@ -163,7 +163,7 @@ async function test() {
   assert.equal(rest.state[1], "");
   rest.handlers["robo-reaction"]({ detail: "rise" });
   await new Promise(setImmediate);
-  assert.equal(rest.calls[0], "/robo/rise.mp3?v=3");
+  assert.equal(rest.calls[0], "/robo/rise.mp3?v=4");
   assert.equal(rest.state[1], "rise");
   const face = rest.said.at(-1);
   assert.equal(face.type, "robo-say");

@@ -118,6 +118,7 @@ canvas {
 }
 #tags span {
   position: absolute;
+  pointer-events: none;
   white-space: nowrap;
   transform: translate(-50%, -50%);
   font: bold 15px monospace;

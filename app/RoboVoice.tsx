@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 const lines: Record<string, string> = {
   intro: "Hey there, I’m Robo! Let me show you what Rashid’s been building.",
   wave: "Hey there!",
-  spin: "Wheeee!",
+  spin: "Spinning up the server… literally!",
   hold: "Umm… what’s happening?",
   spring: "Put me back!",
   rise: "Woo! Fully charged. Let’s go!",
@@ -105,7 +105,7 @@ export default function RoboVoice() {
         timer = window.setTimeout(failed, 4000);
         window.speechSynthesis.speak(fallback);
       }
-      audio.src = "/robo/" + name + ".mp3?v=3";
+      audio.src = "/robo/" + name + ".mp3?v=4";
       timer = window.setTimeout(useDeviceVoice, 4000);
       audio
         .play()
@@ -158,7 +158,7 @@ export default function RoboVoice() {
   }, []);
   return (
     <>
-      <audio ref={player} preload="auto" src="/robo/intro.mp3?v=3" />
+      <audio ref={player} preload="auto" src="/robo/intro.mp3?v=4" />
       <button
         className="sound"
         type="button"
